@@ -1,0 +1,86 @@
+{
+  "repository": {
+    "name": "pecpool-api-kotlin-example",
+    "owner": "PECPool",
+    "expectedUrl": "https://github.com/PECPool/pecpool-api-kotlin-example",
+    "description": "Official PECPool Kotlin API example with HMAC-SHA256 signing, typed models, secure configuration, and offline tests.",
+    "homepage": "https://api.pecpool.com/",
+    "visibility": "public",
+    "license": "MIT",
+    "topics": [
+      "pecpool",
+      "kotlin",
+      "kotlin-jvm",
+      "kotlin2",
+      "jvm",
+      "jdk17",
+      "java-http-client",
+      "bitcoin",
+      "bitcoin-mining",
+      "mining-pool",
+      "api-client",
+      "rest-api",
+      "hmac-sha256",
+      "openapi",
+      "security",
+      "example-project"
+    ]
+  },
+  "runtime": {
+    "language": "Kotlin/JVM 2.4.10",
+    "minimumJdk": "17",
+    "package": "com.pecpool.api.example",
+    "sourceLayout": "flat repository root",
+    "runtimeDependencies": [],
+    "testDependencies": [],
+    "kotlinRuntimeBundledInJar": true,
+    "buildSystem": "direct kotlinc scripts"
+  },
+  "contract": {
+    "publishedPathCount": 14,
+    "publishedSchemaCount": 29,
+    "distinctJsonFieldCount": 81,
+    "domainModelSuffix": "Dto",
+    "wrapperModels": [
+      "ApiResponse",
+      "PagedData",
+      "PaginationInfo"
+    ]
+  },
+  "api": {
+    "baseUrl": "https://api.pecpool.com",
+    "documentationUrl": "https://api.pecpool.com/index.html",
+    "openApiUrl": "https://api.pecpool.com/pecpoolapi/v1/pecpoolapi.json",
+    "version": "v1",
+    "access": "read-only",
+    "authentication": "HMAC-SHA256",
+    "lastVerified": "2026-08-26"
+  },
+  "commands": {
+    "buildAndTestUnix": "sh build.sh all",
+    "buildAndTestWindows": "./build.ps1 all",
+    "compile": "sh build.sh compile",
+    "test": "sh build.sh test",
+    "jar": "sh build.sh jar",
+    "help": "java -jar build/pecpool-api-kotlin-example.jar --help",
+    "selfTest": "java -jar build/pecpool-api-kotlin-example.jar self-test",
+    "example": "java -jar build/pecpool-api-kotlin-example.jar ping"
+  },
+  "security": {
+    "serverSideOnly": true,
+    "fixedProductionOrigin": true,
+    "tlsVerification": true,
+    "minimumTlsVersion": "1.2",
+    "redirectsDisabled": true,
+    "automaticRetriesDisabled": true,
+    "maximumResponseBytes": 67108864,
+    "credentialsFromProtectedConfiguration": true,
+    "offlineTests": true
+  },
+  "privacy": {
+    "containsRealCredentials": false,
+    "containsAccountResponses": false,
+    "containsNonPublicServiceDetails": false,
+    "containsDataStoreDesign": false
+  }
+}

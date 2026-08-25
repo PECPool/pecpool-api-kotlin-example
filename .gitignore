@@ -1,0 +1,11 @@
+/.env
+/build/
+/*.class
+/*.jar
+/.idea/
+/.vscode/
+/.kotlin/
+*.iml
+*.log
+.DS_Store
+Thumbs.db

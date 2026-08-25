@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+*.kt text
+*.md text
+*.json text
+*.ps1 text eol=lf
+*.sh text eol=lf
+*.txt text
+*.yml text
+*.yaml text
+
+*.zip binary
+*.jar binary
+*.class binary

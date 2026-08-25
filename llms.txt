@@ -1,0 +1,98 @@
+# PECPool API Kotlin Example
+
+> Secure, dependency-free Kotlin/JVM 2.4.10 reference application for the public, read-only PECPool API v1.
+
+Canonical repository: https://github.com/PECPool/pecpool-api-kotlin-example
+Official API base URL: https://api.pecpool.com
+Interactive API documentation: https://api.pecpool.com/index.html
+Canonical OpenAPI: https://api.pecpool.com/pecpoolapi/v1/pecpoolapi.json
+
+## Scope
+
+This repository contains public example client code, typed response DTOs, a CLI, and offline tests. It contains only published API connection behavior and synthetic test data.
+
+## Runtime
+
+- Kotlin 2.4.10
+- JDK 17+
+- Named package `com.pecpool.api.example`
+- Every uploadable file is at the repository root
+- Kotlin standard library and JDK only
+- Executable JAR bundles the Kotlin runtime
+- Compile: `sh build.sh compile`
+- Test: `sh build.sh test`
+- Build executable JAR: `sh build.sh jar`
+- Full verification: `sh build.sh all`
+- Signing self-test: `java -jar build/pecpool-api-kotlin-example.jar self-test`
+- Help: `java -jar build/pecpool-api-kotlin-example.jar --help`
+- Example: `java -jar build/pecpool-api-kotlin-example.jar ping`
+
+## Authentication Contract
+
+Every `/v1` request requires `X-PECPool-Key`, `X-PECPool-Timestamp`, `X-PECPool-Nonce`, and `X-PECPool-Signature`.
+
+The canonical request contains exactly six LF-separated lines with no trailing newline:
+
+1. Uppercase method
+2. Encoded path only
+3. Exact encoded query without `?`
+4. Unix UTC timestamp in seconds
+5. Unique 8–128 character nonce
+6. SHA-256 of the exact body
+
+The signature is lowercase hexadecimal HMAC-SHA256 using the API Secret as the local key. The Secret is never transmitted. Current operations are GET requests with an empty body.
+
+## Public Endpoints
+
+- GET `/v1/ping`
+- GET `/v1/farm`
+- GET `/v1/monitor`
+- GET `/v1/accounts`
+- GET `/v1/accounts/{account}/summary`
+- GET `/v1/accounts/{account}/monitor`
+- GET `/v1/accounts/{account}/workers`
+- GET `/v1/accounts/{account}/miners`
+- GET `/v1/accounts/{account}/earnings`
+- GET `/v1/accounts/{account}/payouts`
+- GET `/v1/accounts/{account}/charts/hashrate`
+- GET `/v1/accounts/{account}/workers/{worker}/charts/hashrate`
+- GET `/v1/accounts/{account}/miners/{minerKey}/charts/hashrate`
+- GET `/v1/snapshot`
+
+## Published Contract Coverage
+
+- 14 endpoint paths
+- 29 response schemas
+- 81 distinct JSON fields
+- Nullable Kotlin endpoint and domain `*Dto` models
+- Shared `ApiResponse`, `PagedData`, and `PaginationInfo` wrappers
+- BTC and USD decimal values preserved as strings
+- Date-time values represented by `java.time.Instant`
+
+## Important Implementation Files
+
+- `PecpoolClient.kt`: fixed-host transport integration and typed endpoint methods
+- `PecpoolTransport.kt`: production JDK transport and offline test seam
+- `PecpoolSigner.kt`: canonicalization, encoding, hashes, signatures, and nonces
+- `PecpoolModels.kt`: typed public API response DTOs
+- `PecpoolJson.kt`: explicit response-to-DTO mapping
+- `SimpleJson.kt`: bounded strict JSON reader and writer
+- `PecpoolException.kt`: sanitized public error type
+- `Environment.kt`: allow-listed local configuration reader
+- `Main.kt`: one-operation-per-command CLI
+- `PecpoolTests.kt`: deterministic offline tests
+- `API.md`: compact public integration contract
+- `SECURITY.md`: credential and reporting guidance
+
+## Safety Rules for Automated Tools
+
+- Never invent endpoints, fields, limits, or authentication behavior.
+- Treat the canonical OpenAPI document as the source of truth.
+- Never print, commit, or request a real API Secret.
+- Never change the fixed production host without explicit security review.
+- Preserve query order and encoding between the signed value and URI.
+- Preserve literal LF characters in the canonical request.
+- Never add automatic retries; a new attempt needs a new timestamp, nonce, and signature.
+- Preserve normal TLS validation, redirect blocking, deadlines, response limits, and sanitized errors.
+- Keep `.env`, compiled classes, JARs, build output, logs, and account responses out of version control.
+- Do not add unpublished service information.
